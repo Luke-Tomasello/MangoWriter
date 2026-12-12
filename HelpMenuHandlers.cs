@@ -33,6 +33,12 @@ namespace MangoWriter
             dialog.ShowDialog(this);
         }
 
+        private void OnSupport(object sender, EventArgs e)
+        {
+            using var dialog = new Dialogs.Support();
+            dialog.ShowDialog(this);
+        }
+
         private void OnWhatsNew(object sender, EventArgs e)
         {
             if (_isDirty)

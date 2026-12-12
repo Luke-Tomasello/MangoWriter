@@ -85,6 +85,7 @@ namespace MangoWriter
         private ToolStripMenuItem tutorialMenuItem;
         private ToolStripMenuItem whatsNewMenuItem;
         private ToolStripMenuItem commandlineMenuItem;
+        private ToolStripMenuItem supportMenuItem;
         private ToolStripMenuItem aboutMenuItem;
 
         public void InitializeMenus()
@@ -318,6 +319,7 @@ namespace MangoWriter
             tutorialMenuItem = new ToolStripMenuItem("&Tutorial...", null, OnTutorial);
             whatsNewMenuItem = new ToolStripMenuItem("&What's New...", null, OnWhatsNew);
             commandlineMenuItem = new ToolStripMenuItem("&Commandline...", null, OnCommandline);
+            supportMenuItem = new ToolStripMenuItem("&Support MangoWriter...", null, OnSupport);
             aboutMenuItem = new ToolStripMenuItem("&About", null, OnAbout);
             helpMenu.DropDownItems.AddRange(new ToolStripItem[]
             {
@@ -325,6 +327,7 @@ namespace MangoWriter
                 whatsNewMenuItem,
                 commandlineMenuItem,
                 new ToolStripSeparator(),
+                supportMenuItem,
                 new ToolStripSeparator(),
                 aboutMenuItem,
             });

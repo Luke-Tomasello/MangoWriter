@@ -87,6 +87,16 @@ MangoWriter.exe "Documents\Private Notes.mwe" -k "E:\Private Notes.mwk"
 File formats: encrypted documents use `.mwe`; keyfiles use `.mwk`. Existing
 MangoWriter documents open with the same format and credentials.
 
+## Support
+
+MangoWriter is free and open source — no ads, no tracking, no paid features. If it's
+useful to you, a tip helps support development:
+
+- **Ko-fi (one-off, PayPal or card):** https://ko-fi.com/mangowriter
+- **GitHub Sponsors:** https://github.com/sponsors/Luke-Tomasello
+
+Thank you!
+
 ## License
 
 MangoWriter is free software, licensed under the **GNU General Public License,

@@ -776,6 +776,82 @@ See THIRD-PARTY-NOTICES.md for bundled software credits."
                 infoTextBox.SelectionLength = 0;
             }
         }
+        public class Support : Form
+        {
+            private const string KoFiUrl = "https://ko-fi.com/mangowriter";
+            private const string SponsorsUrl = "https://github.com/sponsors/Luke-Tomasello";
+
+            public Support()
+            {
+                Text = "Support MangoWriter";
+                FormBorderStyle = FormBorderStyle.FixedDialog;
+                StartPosition = FormStartPosition.CenterParent;
+                MaximizeBox = false;
+                MinimizeBox = false;
+                ShowInTaskbar = false;
+                ClientSize = new Size(430, 205);
+                Font = SystemFonts.MessageBoxFont;
+
+                var asm = Assembly.GetExecutingAssembly();
+                using Stream iconStream = asm.GetManifestResourceStream("MangoWriter.favicon.ico");
+                Icon icon = new Icon(iconStream, new Size(32, 32));
+                var picture = new PictureBox
+                {
+                    Image = icon.ToBitmap(),
+                    Size = new Size(32, 32),
+                    Location = new Point(15, 20),
+                    SizeMode = PictureBoxSizeMode.StretchImage
+                };
+
+                var message = new Label
+                {
+                    AutoSize = false,
+                    Location = new Point(60, 18),
+                    Size = new Size(ClientSize.Width - 80, 95),
+                    Text =
+    "MangoWriter is free and open source (GNU GPL v3) — no ads, no tracking, no paid features.\r\n\r\n" +
+    "If it's useful to you, a tip helps support development. Thank you!"
+                };
+
+                var koFiButton = new Button { Text = "Tip on Ko-fi", Size = new Size(155, 32), Location = new Point(60, 120) };
+                koFiButton.Click += (s, e) => OpenUrl(KoFiUrl);
+
+                var sponsorsButton = new Button { Text = "GitHub Sponsors", Size = new Size(155, 32), Location = new Point(225, 120) };
+                sponsorsButton.Click += (s, e) => OpenUrl(SponsorsUrl);
+
+                var closeButton = new Button
+                {
+                    Text = "Close",
+                    DialogResult = DialogResult.Cancel,
+                    Size = new Size(80, 28),
+                    Location = new Point(ClientSize.Width - 95, ClientSize.Height - 38),
+                    Anchor = AnchorStyles.Bottom | AnchorStyles.Right
+                };
+
+                AcceptButton = closeButton;
+                CancelButton = closeButton;
+
+                Controls.Add(picture);
+                Controls.Add(message);
+                Controls.Add(koFiButton);
+                Controls.Add(sponsorsButton);
+                Controls.Add(closeButton);
+                ActiveControl = closeButton;
+            }
+
+            private static void OpenUrl(string url)
+            {
+                try
+                {
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Couldn't open the link:\r\n" + url + "\r\n\r\n" + ex.Message,
+                        "Support MangoWriter", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+        }
         public enum RedactionSaveChoice
         {
             Overwrite,  // Save & Overwrite original
