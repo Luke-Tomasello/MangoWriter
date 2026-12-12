@@ -778,7 +778,7 @@ See THIRD-PARTY-NOTICES.md for bundled software credits."
         }
         public class Support : Form
         {
-            private const string KoFiUrl = "https://ko-fi.com/mangowriter";
+            private const string KoFiUrl = "https://ko-fi.com/luketomasello";
             private const string SponsorsUrl = "https://github.com/sponsors/Luke-Tomasello";
 
             public Support()

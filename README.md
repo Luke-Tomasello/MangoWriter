@@ -92,7 +92,7 @@ MangoWriter documents open with the same format and credentials.
 MangoWriter is free and open source — no ads, no tracking, no paid features. If it's
 useful to you, a tip helps support development:
 
-- **Ko-fi (one-off, PayPal or card):** https://ko-fi.com/mangowriter
+- **Ko-fi (one-off, PayPal or card):** https://ko-fi.com/luketomasello
 - **GitHub Sponsors:** https://github.com/sponsors/Luke-Tomasello
 
 Thank you!
