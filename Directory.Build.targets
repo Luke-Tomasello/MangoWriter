@@ -1,0 +1,108 @@
+<Project>
+  <!-- Directory.Build.targets: version stamping for MangoWriter, SemVer + the SVN revision as build metadata.
+       MSBuild imports this into every project in this folder and below by itself (no project names it), so a fresh
+       checkout (SVN or GitHub) builds on its own.
+
+       The model (the "new" model, cf. UOAdmin's Major.Minor.Revision):
+         AppVersion   a real SemVer core, Major.Minor.Patch, set by hand in the project (a history of what each
+                      version brought belongs beside it). This is the product's version.
+         +svn.rN      the SVN revision in which the source last changed (svnversion -c: the highest "last changed"
+                      revision anywhere in the source) is appended as SemVer build metadata, so a build is traceable
+                      to an exact revision without changing the SemVer. A build twice from the same source => same
+                      string, on any machine.
+         -dev         a SemVer pre-release tag added when the source has uncommitted edits (a test build).
+
+       Opt-in: a project that sets no AppVersion is left alone. A project names its source with AppVersionSource
+       items (folders or files); without any, its own folder is its source. AppRevision=N (-p:AppRevision=N) gives
+       the revision instead of asking SVN: a build from a git checkout, where there is no .svn (the GitHub mirror
+       and the release build). Without SVN and without AppRevision the revision is unknown: the stamp is the bare
+       SemVer, quietly (a low-importance note); the build still works.
+
+       What .NET gets (Explorer's Properties > Details shows the last two):
+         AssemblyVersion       Major.Minor.0.0          what the loader checks; stable across revisions
+         FileVersion           Major.Minor.Patch.N      N = the SVN revision (0 when unknown)
+         InformationalVersion  Major.Minor.Patch[-dev][+svn.rN]  the "Product version" the program reports
+
+       12/11/26, Luke: first version. New SemVer+build-metadata model; the SvnLastChanged task is carried over from
+       UOAdmin\Directory.Build.targets. -->
+
+  <PropertyGroup>
+    <!-- the SDK would add a git commit id to the Product version (SourceLink); ours is the SVN revision -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <!-- the highest "last changed" revision of the sources, and whether any has uncommitted edits -->
+  <UsingTask TaskName="SvnLastChanged" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Sources ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <Revision ParameterType="System.Int32" Output="true" />
+      <Modified ParameterType="System.Boolean" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.Diagnostics" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        foreach (ITaskItem source in Sources)
+        {
+            string path = source.GetMetadata("FullPath").TrimEnd('\\');
+            string output;
+            try
+            {   // svnversion -c prints "low:high" (or one number), then M if there are local edits
+                var start = new ProcessStartInfo("svnversion", "-c \"" + path + "\"")
+                    { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
+                using (Process p = Process.Start(start))
+                {
+                    output = p.StandardOutput.ReadToEnd().Trim();
+                    p.WaitForExit();
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.LogMessage(MessageImportance.Low, "Version: svnversion didn't run ({0}); the revision is 0.", ex.Message);
+                return true;
+            }
+            if (output.StartsWith("Uncommitted local addition"))
+            {   // added (svn add) but not committed yet: an uncommitted edit, so a -dev build
+                Modified = true;
+                continue;
+            }
+            Match m = Regex.Match(output, @"(\d+)([MSP]*)$");
+            if (!m.Success)
+            {
+                Log.LogMessage(MessageImportance.Low, "Version: {0} isn't in an SVN working copy (svnversion says \"{1}\"); it doesn't count.", path, output);
+                continue;
+            }
+            Revision = Math.Max(Revision, int.Parse(m.Groups[1].Value));
+            Modified |= m.Groups[2].Value.Contains("M");
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="AppVersion" BeforeTargets="GetAssemblyVersion;GenerateNuspec" Condition="'$(AppVersion)' != ''">
+    <ItemGroup>
+      <_AppVersionSource Include="@(AppVersionSource)" />
+      <_AppVersionSource Include="$(MSBuildProjectDirectory)" Condition="'@(AppVersionSource)' == ''" />
+    </ItemGroup>
+    <SvnLastChanged Sources="@(_AppVersionSource)" Condition="'$(AppRevision)' == ''">
+      <Output TaskParameter="Revision" PropertyName="AppRevision" />
+      <Output TaskParameter="Modified" PropertyName="_AppModified" />
+    </SvnLastChanged>
+    <PropertyGroup>
+      <!-- the SemVer pre-release tag (-dev) when the tree has uncommitted edits -->
+      <_Pre></_Pre>
+      <_Pre Condition="'$(_AppModified)' == 'true'">-dev</_Pre>
+      <!-- the +svn.rN build metadata, only when we actually know the revision (>0) -->
+      <_Meta></_Meta>
+      <_Meta Condition="'$(AppRevision)' != '' and '$(AppRevision)' != '0'">+svn.r$(AppRevision)</_Meta>
+      <_Rev>$(AppRevision)</_Rev>
+      <_Rev Condition="'$(AppRevision)' == ''">0</_Rev>
+
+      <Version>$(AppVersion)</Version>
+      <AssemblyVersion>$(AppVersion.Split('.')[0]).$(AppVersion.Split('.')[1]).0.0</AssemblyVersion>
+      <FileVersion>$(AppVersion).$(_Rev)</FileVersion>
+      <InformationalVersion>$(AppVersion)$(_Pre)$(_Meta)</InformationalVersion>
+    </PropertyGroup>
+    <Message Importance="high" Text="$(MSBuildProjectName): version $(InformationalVersion)" />
+  </Target>
+</Project>
