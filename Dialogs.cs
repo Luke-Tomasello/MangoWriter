@@ -744,7 +744,7 @@ Version {version}
 Author: Luke Tomasello
 Email: luke@tomasello.com
 Created: July 2025
-License: MIT. See LICENSE.txt for details.
+License: GNU GPL v3 or later. See LICENSE.txt for details.
 
 ───────────────
 

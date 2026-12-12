@@ -32,6 +32,19 @@ namespace Utilities
     {
         private const string WhatsNewKey = "What's New Version";
 
+        // Compare only the marketing version (Major.Minor.Patch). The full MWVersion carries
+        // build metadata (+svn.rN) and a pre-release tag (-dev) that change on every revision;
+        // without stripping them What's New would re-pop on every build.
+        private static string CoreVersion(string v)
+        {
+            if (string.IsNullOrEmpty(v)) return v;
+            int plus = v.IndexOf('+');
+            if (plus >= 0) v = v.Substring(0, plus);
+            int dash = v.IndexOf('-');
+            if (dash >= 0) v = v.Substring(0, dash);
+            return v;
+        }
+
         public static bool HasSeenWhatsNew(out bool firstRun)
         {
             // Check both config scopes
@@ -39,16 +52,16 @@ namespace Utilities
             string userValue = AppSettings.Get(WhatsNewKey, SaveLocation.User);
 
             firstRun = string.IsNullOrEmpty(appValue) && string.IsNullOrEmpty(userValue);
-            var version = BuildInfo.MWVersion;
+            var version = CoreVersion(BuildInfo.MWVersion);
 
-            return string.Equals(appValue, version, StringComparison.OrdinalIgnoreCase) ||
-                   string.Equals(userValue, version, StringComparison.OrdinalIgnoreCase);
+            return string.Equals(CoreVersion(appValue), version, StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(CoreVersion(userValue), version, StringComparison.OrdinalIgnoreCase);
         }
 
         public static void SetHasSeenWhatsNew()
         {
             // Persist knowledge in User scope
-            var version = BuildInfo.MWVersion;
+            var version = CoreVersion(BuildInfo.MWVersion);
             AppSettings.Set(WhatsNewKey, version, SaveLocation.User);
         }
     }
