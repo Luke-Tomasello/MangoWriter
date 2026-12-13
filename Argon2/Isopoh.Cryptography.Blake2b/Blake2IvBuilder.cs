@@ -11,8 +11,8 @@
 // this software. If not, see <http://creativecommons.org/publicdomain/zero/1.0/>.
 namespace Isopoh.Cryptography.Blake2b
 {
-    using Isopoh.Cryptography.SecureArray;
     using System;
+    using Isopoh.Cryptography.SecureArray;
 
     /// <summary>
     /// Utilities to create the Blake2 initialization vector.
@@ -32,9 +32,9 @@ namespace Isopoh.Cryptography.Blake2b
         /// <exception cref="ArgumentException">When <paramref name="config"/>.<see cref="Blake2BConfig.Key"/> length is > 64.</exception>
         public static SecureArray<ulong> ConfigB(
             Blake2BConfig config,
-#nullable enable
+            #nullable enable
             Blake2BTreeConfig? treeConfig,
-#nullable restore
+            #nullable restore
             SecureArrayCall secureArrayCall)
         {
             bool isSequential = treeConfig == null;

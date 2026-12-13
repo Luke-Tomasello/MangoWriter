@@ -6,9 +6,9 @@
 
 namespace Isopoh.Cryptography.Argon2
 {
+    using System;
     using Isopoh.Cryptography.Blake2b;
     using Isopoh.Cryptography.SecureArray;
-    using System;
 
     /// <summary>
     /// Argon2 Hashing of passwords.

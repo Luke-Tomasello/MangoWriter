@@ -6,36 +6,36 @@
 
 namespace Isopoh.Cryptography.SecureArray
 {
-    using Isopoh.Cryptography.SecureArray.WindowsNative;
     using System;
     using System.Runtime.InteropServices;
+    using Isopoh.Cryptography.SecureArray.WindowsNative;
 
     /// <summary>
     /// A <see cref="SecureArrayCall"/> with defaults for the Windows operating system.
     /// </summary>
     public class DefaultWindowsSecureArrayCall : SecureArrayCall
     {
-        private static readonly object Is32BitSubsystemLock = new();
+        private static readonly object Is32BitSubsystemLock = new ();
 
-        private static readonly object GetProcessWorkingSetSizeLock = new();
+        private static readonly object GetProcessWorkingSetSizeLock = new ();
 
-        private static readonly object SetProcessWorkingSetSizeLock = new();
+        private static readonly object SetProcessWorkingSetSizeLock = new ();
 
-        private static readonly object VirtualAllocLock = new();
+        private static readonly object VirtualAllocLock = new ();
 
         private static bool? is32BitSubsystem;
 
-#nullable enable
+        #nullable enable
         private static GetProcessWorkingSetSizeExDelegate? getProcessWorkingSetSize;
-#nullable restore
+        #nullable restore
 
-#nullable enable
+        #nullable enable
         private static Func<IntPtr, ulong, ulong, uint, bool>? setProcessWorkingSetSize;
-#nullable restore
+        #nullable restore
 
-#nullable enable
+        #nullable enable
         private static Func<IntPtr, ulong, uint, uint, IntPtr>? virtualAlloc;
-#nullable restore
+        #nullable restore
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DefaultWindowsSecureArrayCall"/> class.
@@ -212,9 +212,9 @@ namespace Isopoh.Cryptography.SecureArray
                        : 0;
         }
 
-#nullable enable
+        #nullable enable
         private string? WindowsLockMemory(IntPtr m, UIntPtr l)
-#nullable restore
+        #nullable restore
         {
             IntPtr processHandle = UnsafeNativeMethods.GetCurrentProcess();
             ulong prevMinVal = 0;

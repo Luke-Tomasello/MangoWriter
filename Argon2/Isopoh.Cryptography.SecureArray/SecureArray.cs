@@ -24,7 +24,7 @@ namespace Isopoh.Cryptography.SecureArray
         /// used to do it at runtime.
         /// </summary>
         private static readonly Dictionary<Type, int> TypeSizes =
-            new()
+            new ()
             {
                     { typeof(sbyte), sizeof(sbyte) },
                     { typeof(byte), sizeof(byte) },
@@ -41,13 +41,13 @@ namespace Isopoh.Cryptography.SecureArray
                     { typeof(bool), sizeof(bool) },
             };
 
-        private static readonly List<Tuple<string, Func<SecureArrayCall>>> SecureArrayCalls = new()
+        private static readonly List<Tuple<string, Func<SecureArrayCall>>> SecureArrayCalls = new ()
         {
-            //new Tuple<string, Func<SecureArrayCall>>("OSX", () => new DefaultOsxSecureArrayCall()),
-            //new Tuple<string, Func<SecureArrayCall>>("Linux", () => new DefaultLinuxSecureArrayCall()),
+            new Tuple<string, Func<SecureArrayCall>>("OSX", () => new DefaultOsxSecureArrayCall()),
+            new Tuple<string, Func<SecureArrayCall>>("Linux", () => new DefaultLinuxSecureArrayCall()),
             new Tuple<string, Func<SecureArrayCall>>("Windows", () => new DefaultWindowsSecureArrayCall()),
-            //new Tuple<string, Func<SecureArrayCall>>("UWP", () => new DefaultUwpSecureArrayCall()),
-            //new Tuple<string, Func<SecureArrayCall>>("Web", () => new DefaultWebSecureArrayCall()),
+            new Tuple<string, Func<SecureArrayCall>>("UWP", () => new DefaultUwpSecureArrayCall()),
+            new Tuple<string, Func<SecureArrayCall>>("Web", () => new DefaultWebSecureArrayCall()),
             new Tuple<string, Func<SecureArrayCall>>("Not Found", () => throw new NotSupportedException(
                 "No SecureArray.DefaultCall support for current operating system (whatever " +
                 $"that is, maybe \"{RuntimeInformation.OSDescription}\", I think I know Windows, " +
@@ -56,11 +56,11 @@ namespace Isopoh.Cryptography.SecureArray
                 "operating system.")),
         };
 
-        private static readonly object DefaultCallLock = new();
+        private static readonly object DefaultCallLock = new ();
 
-#nullable enable
+        #nullable enable
         private static SecureArrayCall? defaultCall = DefaultCall;
-#nullable restore
+        #nullable restore
 
         private GCHandle handle;
 
@@ -82,9 +82,9 @@ namespace Isopoh.Cryptography.SecureArray
         /// You cannot create a <see cref="SecureArray"/> directly, you must
         /// derive from this class like <see cref="SecureArray{T}"/> does.
         /// </remarks>
-#nullable enable
+        #nullable enable
         protected SecureArray(SecureArrayCall? call)
-#nullable restore
+        #nullable restore
         {
             this.Call = call ?? DefaultCall;
         }
@@ -211,9 +211,9 @@ namespace Isopoh.Cryptography.SecureArray
         /// <param name="call">
         /// The methods to call to secure the array. Defaults to <see cref="SecureArray"/>.<see cref="SecureArray.DefaultCall"/>.
         /// </param>
-#nullable enable
+        #nullable enable
         public static void Zero<T>(T[] buffer, SecureArrayCall? call = null)
-#nullable restore
+        #nullable restore
             where T : struct
         {
             if (buffer == null)
@@ -308,9 +308,9 @@ namespace Isopoh.Cryptography.SecureArray
                         IntPtr bufPtr = tmpHandle.AddrOfPinnedObject();
                         UIntPtr cnt = new UIntPtr((uint)sizeInBytes);
                         this.Call.ZeroMemory(bufPtr, cnt);
-#nullable enable
+                        #nullable enable
                         string? err = this.Call.LockMemory(bufPtr, cnt);
-#nullable restore
+                        #nullable restore
                         if (err != null)
                         {
                             string msg;

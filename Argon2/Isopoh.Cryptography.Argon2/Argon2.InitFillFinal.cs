@@ -6,11 +6,11 @@
 
 namespace Isopoh.Cryptography.Argon2
 {
-    using Isopoh.Cryptography.Blake2b;
-    using Isopoh.Cryptography.SecureArray;
     using System;
     using System.Linq;
     using System.Threading;
+    using Isopoh.Cryptography.Blake2b;
+    using Isopoh.Cryptography.SecureArray;
 
     /// <summary>
     /// Argon2 Hashing of passwords.

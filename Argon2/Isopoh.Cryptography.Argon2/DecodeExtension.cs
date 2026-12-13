@@ -6,9 +6,9 @@
 
 namespace Isopoh.Cryptography.Argon2
 {
-    using Isopoh.Cryptography.SecureArray;
     using System;
     using System.Collections.Generic;
+    using Isopoh.Cryptography.SecureArray;
 
     /// <summary>
     /// Extension to decode Argon2 hash strings.
@@ -57,9 +57,9 @@ namespace Isopoh.Cryptography.Argon2
         public static bool DecodeString(
             this Argon2Config config,
             string str,
-#nullable enable
+            #nullable enable
             out SecureArray<byte>? hash)
-#nullable restore
+            #nullable restore
         {
             if (config == null)
             {
@@ -125,9 +125,9 @@ namespace Isopoh.Cryptography.Argon2
             if (!TryGetAssociatedData(
                 str,
                 ref pos,
-#nullable enable
+                #nullable enable
                 out byte[]? associatedData))
-#nullable restore
+                #nullable restore
             {
                 hash = null;
                 return false;
@@ -232,9 +232,9 @@ namespace Isopoh.Cryptography.Argon2
         private static bool TryGetAssociatedData(
             string str,
             ref int pos,
-#nullable enable
+            #nullable enable
             out byte[]? associatedData)
-#nullable restore
+            #nullable restore
         {
             var check = ",data=";
             if (string.Compare(str, pos, check, 0, check.Length, StringComparison.Ordinal) == 0)
@@ -273,7 +273,7 @@ namespace Isopoh.Cryptography.Argon2
 #nullable enable
         private static int DecodeBase64(
             out byte[]? dst,
-#nullable restore
+            #nullable restore
             string check,
             string str,
             int pos)
@@ -302,10 +302,10 @@ namespace Isopoh.Cryptography.Argon2
         /// error occurred then -1 is returned; otherwise, the returned index
         /// points to the first non-Base64 character in the source stream.
         /// </remarks>
-#nullable enable
+        #nullable enable
         private static int FromBase64(
             out byte[]? dst,
-#nullable restore
+            #nullable restore
             string src,
             int pos)
         {

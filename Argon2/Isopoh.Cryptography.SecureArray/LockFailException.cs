@@ -7,6 +7,7 @@
 namespace Isopoh.Cryptography.SecureArray
 {
     using System;
+    using System.Runtime.Serialization;
 
     /// <summary>
     /// Represents errors that occur trying to lock a buffer into memory.
@@ -27,9 +28,9 @@ namespace Isopoh.Cryptography.SecureArray
         /// <param name="message">
         /// Text for the <see cref="Exception.Message" /> property.
         /// </param>
-#nullable enable
+        #nullable enable
         public LockFailException(string? message)
-#nullable restore
+        #nullable restore
             : base(message)
         {
         }
@@ -43,9 +44,9 @@ namespace Isopoh.Cryptography.SecureArray
         /// <param name="innerException">
         /// Exception that spawned this exception.
         /// </param>
-#nullable enable
+        #nullable enable
         public LockFailException(string? message, Exception? innerException)
-#nullable restore
+        #nullable restore
             : base(message, innerException)
         {
         }
@@ -65,9 +66,9 @@ namespace Isopoh.Cryptography.SecureArray
         /// <exception cref="T:System.Runtime.Serialization.SerializationException">
         /// The class name is null or <see cref="P:System.Exception.HResult"></see> is zero (0).
         /// </exception>
-        //protected LockFailException(SerializationInfo info, StreamingContext context)
-        //    : base(info, context)
-        //{
-        //}
+        protected LockFailException(SerializationInfo info, StreamingContext context)
+            : base(info, context)
+        {
+        }
     }
 }

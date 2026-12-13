@@ -9,8 +9,8 @@
 // this software. If not, see <http://creativecommons.org/publicdomain/zero/1.0/>.
 namespace Isopoh.Cryptography.Blake2b
 {
-    using Isopoh.Cryptography.SecureArray;
     using System.Security.Cryptography;
+    using Isopoh.Cryptography.SecureArray;
 
     /// <summary>
     /// Convenience calls for performing Blake2 hashes.
@@ -63,9 +63,9 @@ namespace Isopoh.Cryptography.Blake2b
         /// <returns>
         /// A <see cref="Hasher"/> that can be converted to a <see cref="HashAlgorithm"/>.
         /// </returns>
-#nullable enable
+        #nullable enable
         public static Hasher Create(Blake2BConfig? config, SecureArrayCall secureArrayCall)
-#nullable restore
+        #nullable restore
         {
             return new Blake2BHasher(config, secureArrayCall);
         }
@@ -162,9 +162,9 @@ namespace Isopoh.Cryptography.Blake2b
         /// <returns>
         /// The hash of the buffer.
         /// </returns>
-#nullable enable
+        #nullable enable
         public static byte[] ComputeHash(byte[] data, int start, int count, Blake2BConfig? config, SecureArrayCall secureArrayCall)
-#nullable restore
+        #nullable restore
         {
             using var hasher = Create(config, secureArrayCall);
             hasher.Update(data, start, count);

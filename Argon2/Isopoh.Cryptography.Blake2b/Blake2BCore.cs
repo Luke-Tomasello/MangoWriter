@@ -24,8 +24,8 @@
 
 namespace Isopoh.Cryptography.Blake2b
 {
-    using Isopoh.Cryptography.SecureArray;
     using System;
+    using Isopoh.Cryptography.SecureArray;
 
     /// <summary>
     /// The core of the Blake2 hash.

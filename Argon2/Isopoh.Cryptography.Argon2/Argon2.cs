@@ -6,10 +6,10 @@
 
 namespace Isopoh.Cryptography.Argon2
 {
-    using Isopoh.Cryptography.SecureArray;
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using Isopoh.Cryptography.SecureArray;
 
     /// <summary>
     /// Argon2 Hashing of passwords.

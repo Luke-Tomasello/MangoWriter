@@ -63,9 +63,9 @@ namespace Isopoh.Cryptography.Argon2
         /// </remarks>
         public static string EncodeString(
             this Argon2Config config,
-#nullable enable
+            #nullable enable
             byte[]? hash)
-#nullable restore
+            #nullable restore
         {
             if (config == null)
             {
@@ -101,11 +101,11 @@ namespace Isopoh.Cryptography.Argon2
             dst.AppendFormat(CultureInfo.InvariantCulture, "{0:D}", config.TimeCost);
             dst.Append(",p=");
             dst.AppendFormat(CultureInfo.InvariantCulture, "{0:D}", config.Lanes);
-            ////            if (config.AssociatedData is { Length: > 0 })
-            ////            {
-            ////                dst.Append(",data=");
-            ////                dst.Append(config.AssociatedData.ToB64String());
-            ////            }
+////            if (config.AssociatedData is { Length: > 0 })
+////            {
+////                dst.Append(",data=");
+////                dst.Append(config.AssociatedData.ToB64String());
+////            }
 
             if (config.Salt == null || config.Salt.Length == 0)
             {
@@ -130,10 +130,10 @@ namespace Isopoh.Cryptography.Argon2
         /// </summary>
         /// <param name="buf">The buffer to convert to a string.</param>
         /// <returns>The Argon2 B64 string.</returns>
-#nullable enable
+        #nullable enable
         public static string ToB64String(
             this byte[]? buf)
-#nullable restore
+            #nullable restore
         {
             if (buf == null)
             {
