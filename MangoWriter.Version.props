@@ -1,0 +1,18 @@
+<Project>
+  <!-- MangoWriter's version, shared by the app and MangoWriter.Core (one product, one version).
+       Major.Minor is set here; the revision is the last SVN change to its source (see
+       Directory.Build.targets). The app reports Major.Minor.Revision[-dev].
+
+       Version history:
+         1.x              the Windows/WinForms editions of MangoWriter (MWS = 1.1.6, the trusted build).
+         2.0  12/19/26    first cross-platform (Avalonia) line of MangoWriter, ported from the WinForms
+                          edition: a secure plain-text editor. New major version, same product. -->
+  <PropertyGroup>
+    <AppVersion>2.0</AppVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <AppVersionSource Include="$(MSBuildThisFileDirectory)MangoWriter.Core" />
+    <AppVersionSource Include="$(MSBuildThisFileDirectory)MangoWriter" />
+    <AppVersionSource Include="$(MSBuildThisFileDirectory)MangoWriter.Version.props" />
+  </ItemGroup>
+</Project>

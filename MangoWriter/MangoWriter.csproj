@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- WinExe so the Windows build launches with no console window (GUI subsystem). On Linux and
+         macOS this is treated as an ordinary executable. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MangoWriter</RootNamespace>
+    <AssemblyName>MangoWriter</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Windows .exe icon (the mango). The same asset drives the window/taskbar icon via Window.Icon. -->
+    <ApplicationIcon>Assets/mango.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- same version as the engine (one product, one version); Major.Minor + history in the props -->
+  <Import Project="..\MangoWriter.Version.props" />
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <!-- desktop backends (Win32 / X11 / macOS) + the classic desktop lifetime -->
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <!-- the built-in Fluent theme used by App.axaml -->
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <!-- the editing surface: AvaloniaEdit (TextEditor) replaces the WinForms RichTextBox -->
+    <PackageReference Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
+    <!-- SkiaSharp is already shipped transitively by Avalonia.Skia (same version); referencing it
+         explicitly adds NO new DLL to the output and lets us render print/preview pages to a PDF with
+         real font metrics (proportional + Unicode). Version pinned to Avalonia's resolved SkiaSharp. -->
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <!-- Windows-only print plumbing (PrintDocument / PrinterSettings). The APIs are marked
+         [SupportedOSPlatform("windows")] and are only ever called under OperatingSystem.IsWindows();
+         Linux/macOS print via the `lp` pipe and never touch this assembly at runtime. -->
+    <PackageReference Include="System.Drawing.Common" Version="8.0.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MangoWriter.Core\MangoWriter.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Status-bar mode icons (ported from MWS): success/info/warning/error 16px glyphs -->
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" />
+  </ItemGroup>
+
+</Project>

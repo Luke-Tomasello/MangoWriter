@@ -1,0 +1,13 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MangoWriter.App"
+             RequestedThemeVariant="Default">
+
+    <!-- The built-in Fluent theme; follows the OS light/dark setting via RequestedThemeVariant. -->
+    <Application.Styles>
+        <FluentTheme />
+        <!-- AvaloniaEdit's matching Fluent theme for the TextEditor control. -->
+        <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
+    </Application.Styles>
+
+</Application>

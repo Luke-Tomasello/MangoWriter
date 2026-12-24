@@ -1,0 +1,173 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ae="https://github.com/avaloniaui/avaloniaedit"
+        x:Class="MangoWriter.MainWindow"
+        Width="960" Height="680"
+        Icon="/Assets/mango.ico"
+        Title="MangoWriter">
+
+    <Grid>
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" x:Name="MainMenu">
+            <MenuItem Header="_File">
+                <MenuItem x:Name="NewItem" Header="_New" Click="OnNew" InputGesture="Ctrl+N" />
+                <MenuItem x:Name="OpenItem" Header="_Open…" Click="OnOpen" InputGesture="Ctrl+O" />
+                <MenuItem x:Name="RecentMenu" Header="Open _Recent" />
+                <Separator />
+                <MenuItem x:Name="SaveItem" Header="_Save" Click="OnSave" InputGesture="Ctrl+S" />
+                <MenuItem x:Name="SaveAsItem" Header="Save _As…" Click="OnSaveAs" InputGesture="Ctrl+Shift+S" />
+                <MenuItem x:Name="ExportItem" Header="Expor_t As…" Click="OnExport" />
+                <Separator />
+                <MenuItem x:Name="PrintItem" Header="_Print…" Click="OnPrint" InputGesture="Ctrl+P" />
+                <MenuItem x:Name="PrintPreviewItem" Header="Print Pre_view…" Click="OnPrintPreview" />
+                <MenuItem x:Name="PageSetupItem" Header="Page Set_up…" Click="OnPageSetup" />
+                <Separator />
+                <MenuItem Header="E_xit" Click="OnExit" />
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Undo" Click="OnUndo" />
+                <MenuItem Header="_Redo" Click="OnRedo" />
+                <Separator />
+                <MenuItem Header="Cu_t" Click="OnCut" />
+                <MenuItem Header="_Copy" Click="OnCopy" />
+                <MenuItem Header="_Paste" Click="OnPaste" />
+                <MenuItem Header="_Delete" Click="OnDelete" InputGesture="Delete" />
+                <Separator />
+                <MenuItem Header="Select _All" Click="OnSelectAll" />
+                <Separator />
+                <MenuItem Header="Re_dact" Click="OnRedactSelection" InputGesture="Ctrl+Shift+R" />
+                <MenuItem Header="Redactio_n…" Click="OnRedaction" InputGesture="Ctrl+Alt+R" />
+                <Separator />
+                <MenuItem Header="_Find…" Click="OnFind" InputGesture="Ctrl+F" />
+                <MenuItem Header="Find _Next" Click="OnFindNext" InputGesture="F3" />
+                <MenuItem Header="Find Pre_vious" Click="OnFindPrevious" InputGesture="Shift+F3" />
+                <MenuItem Header="R_eplace…" Click="OnReplace" InputGesture="Ctrl+H" />
+                <MenuItem Header="_Go To…" Click="OnGoTo" InputGesture="Ctrl+G" />
+            </MenuItem>
+            <MenuItem Header="F_ormat">
+                <MenuItem x:Name="WordWrapItem" Header="_Word Wrap" Click="OnToggleWordWrap" ToggleType="CheckBox" />
+                <MenuItem Header="_Font…" Click="OnFont" />
+            </MenuItem>
+            <MenuItem Header="_View">
+                <MenuItem Header="Zoom _In" Click="OnZoomIn" />
+                <MenuItem Header="Zoom _Out" Click="OnZoomOut" />
+                <MenuItem Header="_Reset Zoom" Click="OnZoomReset" />
+                <Separator />
+                <MenuItem x:Name="LineNumbersItem" Header="_Line Numbers" Click="OnToggleLineNumbers" ToggleType="CheckBox" />
+            </MenuItem>
+            <MenuItem x:Name="SecurityMenu" Header="_Security">
+                <MenuItem Header="_Lock Session" Click="OnLockSession" />
+                <Separator />
+                <MenuItem Header="_Change Password…" Click="OnChangePassword" />
+                <Separator />
+                <MenuItem Header="_Generate Keyfile…" Click="OnGenerateKeyfile" />
+                <MenuItem Header="L_oad Keyfile…" Click="OnLoadKeyfile" />
+                <MenuItem x:Name="UnloadKeyfileItem" Header="_Unload Keyfile" Click="OnUnloadKeyfile" />
+                <Separator />
+                <MenuItem x:Name="AllowPlaintextClipboardItem" Header="Allow _Plaintext Clipboard"
+                          ToggleType="CheckBox" Click="OnToggleAllowPlaintextClipboard" />
+                <MenuItem x:Name="AutoLockItem" Header="_Auto-Lock…" ToggleType="CheckBox" Click="OnAutoLock" />
+            </MenuItem>
+            <MenuItem Header="_Admin">
+                <MenuItem x:Name="TrackRecentFilesItem" Header="Track _Recent Files"
+                          ToggleType="CheckBox" Click="OnToggleTrackRecentFiles" />
+                <MenuItem Header="Automatic _Backups…" Click="OnAutoBackupSettings" />
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="_Tutorial…" Click="OnTutorial" />
+                <MenuItem Header="_What's New…" Click="OnWhatsNew" />
+                <MenuItem Header="_Commandline…" Click="OnCommandline" />
+                <Separator />
+                <MenuItem Header="_Updates…" Click="OnUpdate" />
+                <MenuItem Header="_Support MangoWriter…" Click="OnSupport" />
+                <Separator />
+                <MenuItem Header="_About MangoWriter" Click="OnAbout" />
+            </MenuItem>
+        </Menu>
+
+        <Border DockPanel.Dock="Bottom" BorderBrush="Gray" BorderThickness="0,1,0,0" Padding="10,3">
+            <Border.Styles>
+                <Style Selector="TextBlock">
+                    <Setter Property="FontSize" Value="12" />
+                    <Setter Property="Opacity" Value="0.75" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                </Style>
+            </Border.Styles>
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="LockButton" Click="OnLockToggle"
+                            Background="Transparent" BorderThickness="0" Padding="0"
+                            Margin="0,0,8,0" Cursor="Hand" ToolTip.Tip="Lock session">
+                        <Image x:Name="LockIconImage" Width="16" Height="16" />
+                    </Button>
+                    <Image x:Name="StatusIcon" Width="16" Height="16"
+                           Margin="0,0,6,0" VerticalAlignment="Center" IsVisible="False" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" x:Name="StatusText" Text="Ready" Opacity="1"
+                           TextTrimming="CharacterEllipsis" />
+                <Border Grid.Column="2" x:Name="CipherPane"
+                        Margin="8,0,0,0" Padding="6,1" CornerRadius="3"
+                        BorderBrush="Gray" BorderThickness="1" VerticalAlignment="Center"
+                        ToolTip.Tip="Encryption profile&#x0A;Argon2id password hashing&#x0A;AES-GCM 256-bit encryption">
+                    <TextBlock x:Name="CipherText" Text="[AES-GCM-256]" Opacity="1" FontSize="11" />
+                </Border>
+                <TextBlock Grid.Column="3" x:Name="PositionText" Margin="16,0" Text="Ln 1, Col 1" />
+                <TextBlock Grid.Column="4" x:Name="ZoomText" Text="100%" />
+            </Grid>
+        </Border>
+
+        <Grid>
+            <ae:TextEditor x:Name="Editor"
+                           ShowLineNumbers="True"
+                           WordWrap="False"
+                           FontSize="14"
+                           HorizontalScrollBarVisibility="Auto"
+                           VerticalScrollBarVisibility="Auto">
+                <ae:TextEditor.ContextMenu>
+                    <ContextMenu x:Name="EditorContextMenu">
+                        <MenuItem x:Name="CtxUndo" Header="Undo" Click="OnUndo" />
+                        <Separator />
+                        <MenuItem x:Name="CtxCut" Header="Cut" Click="OnCut" />
+                        <MenuItem x:Name="CtxCopy" Header="Copy" Click="OnCopy" />
+                        <MenuItem x:Name="CtxPaste" Header="Paste" Click="OnPaste" />
+                        <MenuItem x:Name="CtxDelete" Header="Delete" Click="OnDelete" />
+                        <Separator />
+                        <MenuItem x:Name="CtxRedact" Header="Redact" Click="OnRedactSelection" />
+                        <MenuItem x:Name="CtxSelectAll" Header="Select All" Click="OnSelectAll" />
+                    </ContextMenu>
+                </ae:TextEditor.ContextMenu>
+            </ae:TextEditor>
+
+            <!-- Opaque session-lock cover: fully hides the document while locked (no shape leak).
+                 Only covers the editor, so the status-bar lock icon stays clickable to unlock. -->
+            <Border x:Name="LockOverlay" IsVisible="False" Background="#FF23252B">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+                    <Image Width="48" Height="48" HorizontalAlignment="Center"
+                           Source="avares://MangoWriter/Assets/lock.png" />
+                    <TextBlock Text="Session locked" FontSize="18" Foreground="#FFECECEC"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="Click the lock icon in the status bar to unlock."
+                               FontSize="13" Foreground="#FFB8B8B8" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+
+    <!-- Busy overlay: a dimming scrim (swallows input) + a centered card with a neutral
+         indeterminate progress bar and a prompt. Shown during slow work (large-file load,
+         key derivation). Hidden by default. -->
+    <Border x:Name="BusyOverlay" IsVisible="False" Background="#80000000">
+        <Border Background="#FFFFFFFF" BorderBrush="#FFBBBBBB" BorderThickness="1"
+                CornerRadius="8" Padding="28,22" MinWidth="240"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                BoxShadow="0 4 16 0 #40000000">
+            <StackPanel Spacing="14">
+                <ProgressBar x:Name="BusyProgress" IsIndeterminate="True"
+                             Width="200" HorizontalAlignment="Center" />
+                <TextBlock x:Name="BusyText" HorizontalAlignment="Center"
+                           FontSize="13" Foreground="#FF202020" />
+            </StackPanel>
+        </Border>
+    </Border>
+    </Grid>
+</Window>

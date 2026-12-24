@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:MangoWriter"
+        x:Class="MangoWriter.AboutDialog"
+        x:DataType="local:AboutDialog"
+        Width="450" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/mango.ico" Title="About MangoWriter">
+
+    <Grid Margin="16" RowDefinitions="Auto,Auto" ColumnDefinitions="32,*"
+          RowSpacing="12" ColumnSpacing="12">
+        <Image Width="32" Height="32" VerticalAlignment="Top" Source="/Assets/mango.ico" />
+
+        <ScrollViewer Grid.Column="1" MaxHeight="320" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="12">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="MangoWriter" FontWeight="SemiBold" FontSize="18" />
+                    <TextBlock Text="{Binding VersionText}" />
+                </StackPanel>
+
+                <SelectableTextBlock Text="{Binding ProductDetailsText}" TextWrapping="Wrap" />
+
+                <Border Height="1" Background="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" />
+
+                <SelectableTextBlock Text="{Binding ThirdPartyText}" TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <Button Grid.Row="1" Grid.Column="1" Content="OK" MinWidth="80" HorizontalAlignment="Right"
+                HorizontalContentAlignment="Center" Classes="accent" IsDefault="True" IsCancel="True" Click="OnClose" />
+    </Grid>
+
+</Window>

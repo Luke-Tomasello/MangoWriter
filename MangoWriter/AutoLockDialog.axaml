@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MangoWriter.AutoLockDialog"
+        Width="440" SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Auto-Lock">
+
+    <StackPanel Margin="22" Spacing="14">
+        <TextBlock TextWrapping="Wrap"
+                   Text="Lock the session automatically after a period of inactivity. You will need your password to unlock it again." />
+
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="Lock after" VerticalAlignment="Center" />
+            <NumericUpDown x:Name="MinutesBox" Minimum="1" Maximum="120" Increment="1"
+                           Value="10" FormatString="0" Width="110" />
+            <TextBlock Text="minutes of inactivity" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button x:Name="OkButton" Content="OK" MinWidth="92" IsDefault="True" />
+            <Button x:Name="CancelButton" Content="Cancel" MinWidth="92" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

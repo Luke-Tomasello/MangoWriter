@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MangoWriter.FontDialog"
+        Width="420" Height="440"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Font">
+
+    <Grid Margin="18" RowDefinitions="Auto,*,Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Text="Font" Margin="0,0,0,6" />
+        <ListBox Grid.Row="1" x:Name="FamilyList" />
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8"
+                    Margin="0,12,0,0" VerticalAlignment="Center">
+            <TextBlock Text="Size:" VerticalAlignment="Center" />
+            <NumericUpDown x:Name="SizeBox" Minimum="8" Maximum="48" Increment="1"
+                           Value="14" FormatString="0" Width="110" />
+        </StackPanel>
+
+        <Border Grid.Row="3" BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4"
+                Margin="0,12,0,0" Padding="10" Height="72">
+            <TextBlock x:Name="Preview" Text="The quick brown fox 0123"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        </Border>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right"
+                    Spacing="8" Margin="0,14,0,0">
+            <Button x:Name="OkButton" Content="OK" MinWidth="92" IsDefault="True" />
+            <Button x:Name="CancelButton" Content="Cancel" MinWidth="92" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</Window>

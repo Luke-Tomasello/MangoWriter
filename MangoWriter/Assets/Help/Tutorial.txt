@@ -1,0 +1,51 @@
+MangoWriter - Tutorial
+
+MangoWriter is a secure plain-text editor. Your documents are encrypted at
+rest with AES-GCM (256-bit), and the password that unlocks them is run through
+Argon2id so it resists brute-force guessing. MangoWriter is air-gapped by
+design: it makes no network connections and sends no telemetry.
+
+GETTING STARTED
+  - File > New starts an empty document.
+  - File > Open opens an encrypted MangoWriter document (.mwe) or imports a
+    plain text file (.txt).
+  - File > Save / Save As writes an encrypted .mwe. The first time you save a
+    new document you will be asked to set a password.
+
+PASSWORDS AND KEYFILES
+  - Security > Change Password re-keys the current document (you will be asked
+    for the current password first).
+  - A keyfile (.mwk) is an optional second factor. Use Security > Generate
+    Keyfile to create one, then Load Keyfile to apply it. A document saved with
+    a keyfile needs BOTH that keyfile and its password to open.
+  - Security > Unload Keyfile removes it for the session (this marks the
+    document changed, so Save re-seals it without the keyfile).
+
+EDITING
+  - Edit > Find (Ctrl+F) and Replace (Ctrl+H) search the document. F3 / Shift+F3
+    repeat the search forward / backward. In Full Document mode the search wraps
+    around the whole document in either direction.
+  - Format > Word Wrap toggles wrapping.
+  - View > Zoom In / Out / Reset (Ctrl +, Ctrl -, Ctrl 0) change the text size.
+
+CLIPBOARD
+  - Copy and Cut place an encrypted copy on the clipboard by default, readable
+    only by MangoWriter. To copy plain text that other apps can read, enable
+    Security > Allow Plaintext Clipboard (it asks you to confirm first). The
+    encrypted clipboard is wiped when you exit.
+
+PROTECTING AN OPEN DOCUMENT
+  - Security > Lock Session (or the lock icon in the status bar) hides the
+    document behind a cover until you unlock it.
+  - Security > Auto-Lock locks automatically after a period of inactivity.
+  - Admin > Automatic Backups keeps timed backups when enabled.
+
+SHARING AND PRINTING
+  - File > Export As writes a plain .txt, an encrypted .zip, or a PDF.
+  - File > Page Setup, Print Preview, and Print produce paper or PDF output.
+    Exporting or printing first asks you to save and confirm your password, so
+    content never leaves protection silently.
+
+COMMAND LINE
+  - MangoWriter "document.mwe"
+  - MangoWriter "document.mwe" -k "keyfile.mwk"

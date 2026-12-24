@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MangoWriter.AutoBackupDialog"
+        Width="480" SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Automatic Backups">
+
+    <StackPanel Margin="22" Spacing="14">
+        <CheckBox x:Name="EnableCheck" Content="Automatically back up the open document" />
+
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="Back up every" VerticalAlignment="Center" />
+            <NumericUpDown x:Name="MinutesBox" Minimum="1" Maximum="120" Increment="1"
+                           Value="10" FormatString="0" Width="110" />
+            <TextBlock Text="minutes" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Backup folder" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBox x:Name="FolderBox" Width="330" />
+                <Button x:Name="BrowseButton" Content="Browse…" MinWidth="90" />
+            </StackPanel>
+        </StackPanel>
+
+        <TextBlock TextWrapping="Wrap" Opacity="0.75" FontSize="12"
+                   Text="Backups are always encrypted with the document's current password and keyfile. One rolling file is kept per document; nothing is ever written in plain text." />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button x:Name="OkButton" Content="OK" MinWidth="92" IsDefault="True" />
+            <Button x:Name="CancelButton" Content="Cancel" MinWidth="92" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

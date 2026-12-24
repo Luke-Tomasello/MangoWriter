@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MangoWriter.SupportDialog"
+        Width="420" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/mango.ico" Title="Support MangoWriter">
+
+    <StackPanel Margin="16" Spacing="12">
+        <TextBlock TextWrapping="Wrap"
+                   Text="MangoWriter is free and open source. If it's useful to you, a tip helps support development." />
+
+        <WrapPanel>
+            <HyperlinkButton Content="Tip on Ko-fi"
+                             NavigateUri="https://ko-fi.com/luketomasello"
+                             ToolTip.Tip="https://ko-fi.com/luketomasello"
+                             Margin="0,0,8,0" />
+            <HyperlinkButton Content="GitHub Sponsors"
+                             NavigateUri="https://github.com/sponsors/Luke-Tomasello"
+                             ToolTip.Tip="https://github.com/sponsors/Luke-Tomasello" />
+        </WrapPanel>
+
+        <Button Content="Close" MinWidth="80" HorizontalAlignment="Right"
+                HorizontalContentAlignment="Center" Classes="accent" IsDefault="True" IsCancel="True" Click="OnClose" />
+    </StackPanel>
+
+</Window>

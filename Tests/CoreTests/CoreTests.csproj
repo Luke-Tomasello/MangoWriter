@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Direct-Core contract tests for MangoWriter.Core. Test-only: never shipped. Zero external
+       dependencies (no test framework), matching MangoWriter's no-NuGet stance and the MangoSeal
+       CoreTests harness. Run from the repo root:  dotnet run on Tests/CoreTests (Debug) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MangoWriter.CoreTests</RootNamespace>
+    <AssemblyName>MangoWriter.CoreTests</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\MangoWriter.Core\MangoWriter.Core.csproj" />
+  </ItemGroup>
+
+</Project>

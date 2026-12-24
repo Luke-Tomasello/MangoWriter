@@ -7,3 +7,6 @@ obj/
 # Published / self-contained output
 publish/
 *.pdb
+# MangoWriter's own encrypted documents and keyfiles must never be committed.
+*.mwe
+*.mwk

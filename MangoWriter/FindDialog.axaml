@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MangoWriter.FindDialog"
+        Width="430" SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Find">
+
+    <StackPanel Margin="16" Spacing="10">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="Find what:" Width="80" VerticalAlignment="Center" />
+            <TextBox x:Name="FindBox" Width="300" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="24" Margin="88,0,0,0">
+            <CheckBox x:Name="MatchCaseCheck" Content="Match case" />
+            <CheckBox x:Name="WholeWordCheck" Content="Whole word" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="88,0,0,0" VerticalAlignment="Center">
+            <CheckBox x:Name="RegexCheck" Content="Regular Expression" VerticalAlignment="Center" />
+            <Button x:Name="RegexHelpButton" Content="?" Width="26" Padding="0"
+                    IsEnabled="False" VerticalAlignment="Center"
+                    ToolTip.Tip="Regular expression help" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="16">
+            <TextBlock Text="Direction:" Width="80" VerticalAlignment="Center" />
+            <RadioButton x:Name="DirDown" GroupName="dir" Content="Down" IsChecked="True" />
+            <RadioButton x:Name="DirUp" GroupName="dir" Content="Up" />
+            <RadioButton x:Name="DirFull" GroupName="dir" Content="Full Document" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button x:Name="FindNextButton" Content="Find Next" MinWidth="92" IsDefault="True" />
+            <Button x:Name="CancelButton" Content="Cancel" MinWidth="92" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

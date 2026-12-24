@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MangoWriter.RedactDialog"
+        Width="620" SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Redaction">
+
+    <StackPanel Margin="16" Spacing="12" Orientation="Horizontal">
+
+        <!-- Left column: query, options, direction, actions -->
+        <StackPanel Spacing="10" Width="360">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Redact what:" Width="90" VerticalAlignment="Center" />
+                <TextBox x:Name="FindBox" Width="250" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="24" Margin="98,0,0,0">
+                <CheckBox x:Name="MatchCaseCheck" Content="Match case" />
+                <CheckBox x:Name="WholeWordCheck" Content="Whole word" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="98,0,0,0" VerticalAlignment="Center">
+                <CheckBox x:Name="RegexCheck" Content="Regular Expression" VerticalAlignment="Center" />
+                <Button x:Name="RegexHelpButton" Content="?" Width="26" Padding="0"
+                        IsEnabled="False" VerticalAlignment="Center"
+                        ToolTip.Tip="Regular expression help" />
+            </StackPanel>
+
+            <CheckBox x:Name="SurnamesCheck" Content="Surnames" Margin="98,0,0,0"
+                      ToolTip.Tip="When checked, &quot;Redact what&quot; is a pipe-separated surname list, e.g. Smith|Jones|O'Neil" />
+
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <TextBlock Text="Direction:" Width="90" VerticalAlignment="Center" />
+                <RadioButton x:Name="DirDown" GroupName="dir" Content="Down" IsChecked="True" />
+                <RadioButton x:Name="DirUp" GroupName="dir" Content="Up" />
+                <RadioButton x:Name="DirFull" GroupName="dir" Content="Full Document" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button x:Name="FindNextButton" Content="Find Next" MinWidth="84" IsDefault="True" />
+                <Button x:Name="RedactButton" Content="Redact" MinWidth="84" />
+                <Button x:Name="RedactAllButton" Content="Redact All" MinWidth="84" />
+                <Button x:Name="CancelButton" Content="Cancel" MinWidth="84" IsCancel="True" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Right column: preset rules -->
+        <Border BorderBrush="#40808080" BorderThickness="1" CornerRadius="4" Padding="12" VerticalAlignment="Top">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Redaction Presets" FontWeight="SemiBold" Margin="0,0,0,2" />
+                <CheckBox x:Name="PresetSsn" Content="Social Security Numbers" />
+                <CheckBox x:Name="PresetPhone" Content="Phone Numbers" />
+                <CheckBox x:Name="PresetAddr" Content="Addresses (US)" />
+                <CheckBox x:Name="PresetUrl" Content="URLs" />
+                <CheckBox x:Name="PresetEmail" Content="Email Addresses" />
+                <CheckBox x:Name="PresetDate" Content="Dates &amp; Times" />
+            </StackPanel>
+        </Border>
+
+    </StackPanel>
+</Window>

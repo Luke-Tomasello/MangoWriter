@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MangoWriter.Core</RootNamespace>
+    <AssemblyName>MangoWriter.Core</AssemblyName>
+  </PropertyGroup>
+
+  <!-- same version as the app (one product, one version); Major.Minor + history in the props, revision from SVN -->
+  <Import Project="..\MangoWriter.Version.props" />
+
+</Project>

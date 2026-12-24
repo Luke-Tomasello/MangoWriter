@@ -1,0 +1,58 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MangoWriter.PageSetupDialog"
+        Width="470" SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Page Setup">
+
+    <StackPanel Margin="22" Spacing="14">
+        <TextBlock Text="Margins (inches)" FontWeight="SemiBold" />
+
+        <StackPanel Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="18">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Left" VerticalAlignment="Center" Width="52" />
+                    <NumericUpDown x:Name="LeftBox" Minimum="0" Maximum="3" Increment="0.1"
+                                   FormatString="0.0#" Width="120" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Top" VerticalAlignment="Center" Width="52" />
+                    <NumericUpDown x:Name="TopBox" Minimum="0" Maximum="3" Increment="0.1"
+                                   FormatString="0.0#" Width="120" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="18">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Right" VerticalAlignment="Center" Width="52" />
+                    <NumericUpDown x:Name="RightBox" Minimum="0" Maximum="3" Increment="0.1"
+                                   FormatString="0.0#" Width="120" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Bottom" VerticalAlignment="Center" Width="52" />
+                    <NumericUpDown x:Name="BottomBox" Minimum="0" Maximum="3" Increment="0.1"
+                                   FormatString="0.0#" Width="120" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Header" />
+            <TextBox x:Name="HeaderBox" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Footer" />
+            <TextBox x:Name="FooterBox" />
+        </StackPanel>
+
+        <TextBlock TextWrapping="Wrap" Opacity="0.75" FontSize="12"
+                   Text="Tags: &amp;d date, &amp;t time, &amp;f file name, &amp;p page number. Alignment: &amp;l left, &amp;c center, &amp;r right." />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button x:Name="OkButton" Content="OK" MinWidth="92" IsDefault="True" />
+            <Button x:Name="CancelButton" Content="Cancel" MinWidth="92" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

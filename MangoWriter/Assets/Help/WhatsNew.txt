@@ -1,0 +1,30 @@
+What's New in MangoWriter 2.0
+
+MangoWriter 2.0 is the first cross-platform edition. The 1.x editions ran only on
+Windows (WinForms); 2.0 is a ground-up rebuild on Avalonia that runs natively on
+Windows, Linux, and macOS from a single codebase. It is a new major version of the
+same product - not a new product - so everything you rely on comes with it, and your
+existing .mwe documents and .mwk keyfiles open unchanged.
+
+NEW IN 2.0
+  - Cross-platform. One MangoWriter for Windows, Linux, and macOS. This includes
+    printing: on Linux and macOS, print jobs are rendered locally and handed to the
+    system print service.
+  - Free and open source. MangoWriter 2.0 is released under the GPL-3.0, and the
+    old licensing and registration have been removed.
+
+EVERYTHING ELSE CARRIES OVER
+  All the protections and tools from the Windows editions are here, unchanged:
+  AES-256-GCM encrypted documents, Argon2id passwords, optional keyfiles, permanent
+  redaction (single and bulk), the encrypted session clipboard, Find and Replace,
+  secure export (plain text, encrypted ZIP, or PDF), printing and print preview,
+  Session Lock and Auto-Lock, and encrypted automatic backups. Still air-gapped: no
+  network connections, no telemetry, no silent updates.
+
+FIXES SINCE 1.x
+  - Find Previous now wraps. Searching backward past the top of the document
+    continues from the bottom, instead of stopping at "Text not found" (in the 1.x
+    editions, backward search did not wrap).
+  - Redaction overwrite guard. When you redact text and then save over the original
+    document, MangoWriter warns you first - now including the case the 1.x editions
+    missed, where the document had just been saved before you redacted it.

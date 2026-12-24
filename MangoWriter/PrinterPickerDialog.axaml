@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MangoWriter.PrinterPickerDialog"
+        Width="420" SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Print">
+
+    <StackPanel Margin="22" Spacing="14">
+        <StackPanel Spacing="4">
+            <TextBlock Text="Printer" />
+            <ComboBox x:Name="PrinterBox" HorizontalAlignment="Stretch" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="Copies" VerticalAlignment="Center" Width="60" />
+            <NumericUpDown x:Name="CopiesBox" Minimum="1" Maximum="99" Increment="1"
+                           Value="1" FormatString="0" Width="110" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button x:Name="PrintButton" Content="Print" MinWidth="92" IsDefault="True" />
+            <Button x:Name="CancelButton" Content="Cancel" MinWidth="92" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>
