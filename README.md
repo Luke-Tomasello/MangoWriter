@@ -13,6 +13,13 @@ This is the **portable edition** — one cross-platform codebase, the same encry
 `.mwe` documents and `.mwk` keyfiles on every operating system. Website:
 **https://mangowriter.net/**
 
+## Videos
+
+- [Your First Private Note — Encrypted Text Editing](https://youtu.be/MZ9mSUq64Yg)
+- [One-Click Redaction — Protect Sensitive Information](https://youtu.be/03xAvteggZA)
+- [Two-Factor Authentication — Password + Keyfile Protection](https://youtu.be/aSP8dWbnECE)
+- [Bringing It All Together — Secure Document Sharing](https://youtu.be/coSMkToNLS4)
+
 ## Why MangoWriter
 
 **Strong, authenticated encryption**

@@ -24,6 +24,13 @@ encrypted `.mwe` documents and `.mwk` keyfiles on every operating system.
 - **[File Formats](File-Formats)** — the `.mwe` document and `.mwk` keyfile formats
 - **[FAQ](FAQ)**
 
+## Videos
+
+- [Your First Private Note — Encrypted Text Editing](https://youtu.be/MZ9mSUq64Yg)
+- [One-Click Redaction — Protect Sensitive Information](https://youtu.be/03xAvteggZA)
+- [Two-Factor Authentication — Password + Keyfile Protection](https://youtu.be/aSP8dWbnECE)
+- [Bringing It All Together — Secure Document Sharing](https://youtu.be/coSMkToNLS4)
+
 ## At a glance
 
 - **AES-256-GCM** authenticated encryption — secret *and* tamper-evident
